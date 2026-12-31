@@ -14,6 +14,8 @@ chatqiniu
 │   ├── login [--access-key ACCESS-KEY] [--secret-key SECRET-KEY] [--profile PROFILE] [--interactive]  # Write credentials to a ChatEnv profile without printing secret values.
 │   ├── logout [--profile PROFILE] [--yes]  # Clear stored credentials after explicit confirmation.
 │   └── whoami [--profile PROFILE] [--format OUTPUT-FORMAT]  # Validate credentials with a read-only request and print a masked summary.
+├── billing  # Read Qiniu account billing and resource-pack data.
+│   └── resource-packs [--profile PROFILE] [--format OUTPUT-FORMAT]  # Show the current monthly resource-pack usage summary.
 ├── bucket  # Inspect Qiniu Kodo buckets with read-only requests.
 │   ├── list [--profile PROFILE] [--format OUTPUT-FORMAT]  # List accessible buckets with a read-only request.
 │   └── show [NAME] [--profile PROFILE] [--format OUTPUT-FORMAT]  # Check one bucket against the read-only accessible-bucket list.
@@ -76,6 +78,8 @@ chatqiniu
 │   ├── login  # Write credentials to a ChatEnv profile without printing secret values.
 │   ├── logout  # Clear stored credentials after explicit confirmation.
 │   └── whoami  # Validate credentials with a read-only request and print a masked summary.
+├── billing  # Read Qiniu account billing and resource-pack data.
+│   └── resource-packs  # Show the current monthly resource-pack usage summary.
 ├── bucket  # Inspect Qiniu Kodo buckets with read-only requests.
 │   ├── list  # List accessible buckets with a read-only request.
 │   └── show  # Check one bucket against the read-only accessible-bucket list.

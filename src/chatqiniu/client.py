@@ -76,6 +76,17 @@ class QiniuClient:
         buckets = data.get("buckets") or data.get("items") or []
         return [str(item) for item in buckets]
 
+    def billing_resource_pack_month_overview(self, *, page: int = 1, page_size: int = 200) -> dict[str, Any]:
+        """Read the current monthly resource-pack summary from Qiniu billing."""
+        if type(page) is not int or page < 1 or type(page_size) is not int or not 1 <= page_size <= 200:
+            raise ValueError("invalid billing page")
+        return self._request_dict(
+            "GET",
+            "https://api.qiniu.com/billing-api/v1/respack/month-overview",
+            params={"page": page, "page_size": page_size},
+            auth_scheme="qbox",
+        )
+
     def object_list(
         self,
         *,

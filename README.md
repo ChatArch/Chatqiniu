@@ -25,6 +25,7 @@ python -m pytest -q
 | 鉴权与 profile | `auth`、`profile`、`config` | 通过 ChatEnv 读写七牛凭证和默认 bucket / CDN 域名配置。 |
 | Kodo 对象存储 | `bucket`、`object`、`url` | 查看 bucket、列对象、上传/下载、生成公开或私有 URL。 |
 | CDN 操作 | `cdn` | 刷新、预取和查询 CDN 任务。 |
+| 账单资源包 | `billing resource-packs` | 查询当月资源包总量、已用和剩余。 |
 | 证书与 HTTPS | `cert`、`domain https` | 列出/上传证书，或把证书绑定到 CDN 域名。高影响写操作默认 dry-run。 |
 | 诊断与文档 | `doctor`、`docs` | 本地配置检查、只读 API 健康检查和官方链接索引。 |
 

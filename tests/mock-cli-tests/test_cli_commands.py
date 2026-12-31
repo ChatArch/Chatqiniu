@@ -31,6 +31,17 @@ def test_main_help_lists_expected_groups():
     assert "domain" in result.output
 
 
+def test_billing_resource_packs_renders_read_only_summary(monkeypatch):
+    class BillingClient:
+        def billing_resource_pack_month_overview(self):
+            return {"code": 0, "data": [{"item_name": "CDN", "month_remain": 2}]}
+
+    monkeypatch.setattr(cli_module, "_client", lambda profile=None: BillingClient())
+    result = CliRunner().invoke(main, ["billing", "resource-packs", "--format", "json"])
+    assert result.exit_code == 0
+    assert '"item_name": "CDN"' in result.output
+
+
 def test_docs_links_prints_official_links():
     result = CliRunner().invoke(main, ["docs", "links"])
 

@@ -25,6 +25,7 @@ python -m pytest -q
 | Authentication and profiles | `auth`, `profile`, `config` | Read and write Qiniu credentials and default bucket / CDN domain settings through ChatEnv. |
 | Kodo object storage | `bucket`, `object`, `url` | Inspect buckets, list objects, upload/download files, and generate public or private URLs. |
 | CDN operations | `cdn` | Refresh, prefetch, and query CDN tasks. |
+| Billing resource packs | `billing resource-packs` | Read current resource-pack totals, usage and remaining quota. |
 | Certificates and HTTPS | `cert`, `domain https` | List/upload certificates and bind certificates to CDN domains. High-impact writes default to dry-run. |
 | Diagnostics and docs | `doctor`, `docs` | Check local configuration, run read-only API health checks, and print curated official links. |
 

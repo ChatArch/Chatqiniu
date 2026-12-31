@@ -223,6 +223,21 @@ def auth_whoami(profile: str | None, output_format: str) -> None:
 
 
 @main.group()
+def billing() -> None:
+    """Read Qiniu account billing and resource-pack data."""
+
+
+@billing.command("resource-packs")
+@click.option("--profile", help="Named ChatEnv profile")
+@click.option("--format", "output_format", type=click.Choice(["table", "json", "markdown"]), default="table")
+def billing_resource_packs(profile: str | None, output_format: str) -> None:
+    """Show the current monthly resource-pack usage summary."""
+
+    payload = _client(profile).billing_resource_pack_month_overview()
+    render_data(payload.get("data", []) if isinstance(payload, dict) else payload, output_format=output_format)
+
+
+@main.group()
 def profile() -> None:
     """Read and write named ChatEnv profiles."""
 
