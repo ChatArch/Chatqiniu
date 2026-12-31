@@ -87,6 +87,15 @@ class QiniuClient:
             auth_scheme="qbox",
         )
 
+    def billing_resource_pack_list(self, *, page: int = 1, page_size: int = 200) -> dict[str, Any]:
+        """Read resource-pack periods and cumulative usage from Qiniu billing."""
+        if type(page) is not int or page < 1 or type(page_size) is not int or not 1 <= page_size <= 200:
+            raise ValueError("invalid billing page")
+        return self._request_dict(
+            "GET", "https://api.qiniu.com/billing-api/v1/respack/list",
+            params={"page": page, "page_size": page_size}, auth_scheme="qbox",
+        )
+
     def object_list(
         self,
         *,
